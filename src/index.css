@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-dark: var(--color-accent-dark);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-highlight: var(--color-highlight);
+  --color-highlight-soft: var(--color-highlight-soft);
+  --color-tint: var(--color-tint);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-strong: var(--color-hairline-strong);
+}
+
+:root {
+  --color-canvas: #FBF7F5;
+  --color-surface: #FFFFFF;
+  --color-ink: #241B1E;
+  --color-body: #43353A;
+  --color-muted: #6F5D63;
+  --color-accent: #A94A5A;
+  --color-accent-dark: #873745;
+  --color-accent-soft: #F6E6E9;
+  --color-highlight: #B78440;
+  --color-highlight-soft: #FAF0E1;
+  --color-tint: #F3ECE9;
+  --color-hairline: #E6DBD7;
+  --color-hairline-strong: #D3C2BC;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-card: 1.25rem;
+  --radius-btn: 9999px;
+  --radius-input: 0.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  html[lang="hi"],
+  html[lang="hi"] body {
+    font-family: "Noto Sans Devanagari", var(--font-sans);
+  }
+
+  html[lang="bn"],
+  html[lang="bn"] body {
+    font-family: "Noto Sans Bengali", var(--font-sans);
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] .font-display {
+    font-family: "Noto Sans Devanagari", var(--font-display);
+    letter-spacing: 0 !important;
+    line-height: 1.25;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] .font-display {
+    font-family: "Noto Sans Bengali", var(--font-display);
+    letter-spacing: 0 !important;
+    line-height: 1.28;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.themed-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 34px -22px rgba(0, 0, 0, 0.2);
+}
+
+.themed-btn {
+  border-radius: var(--radius-btn);
+}
+
+.themed-input {
+  border-radius: var(--radius-input);
+}
+
+.section-surface-band {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.hero-editorial-bg {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(60% 52% at 86% 18%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 72%),
+    radial-gradient(48% 44% at 12% 84%, color-mix(in srgb, var(--color-highlight) 10%, transparent), transparent 70%);
+}
+
+.hero-fullbleed-bg {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(58% 58% at 78% 22%, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 70%),
+    radial-gradient(48% 48% at 14% 86%, color-mix(in srgb, var(--color-highlight) 20%, transparent), transparent 70%);
+}
+
+:root[data-theme-mode="dark"] .hero-fullbleed-bg {
+  background-color: #070C0E;
+  background-image:
+    radial-gradient(60% 55% at 78% 20%, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 68%),
+    radial-gradient(46% 46% at 15% 88%, color-mix(in srgb, var(--color-highlight) 12%, transparent), transparent 70%);
+}
+
+.pb-safe-mobile {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+.footer-bottom-clearance {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom-clearance {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
